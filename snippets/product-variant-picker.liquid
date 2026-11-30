@@ -90,16 +90,8 @@
               {%- liquid
                 assign option_disabled = true
                 for variant in product.variants
-                  if variant.option1 == option.values[0] or option.position != 1
-                    if variant.option2 == option.values[1] or option.position != 2
-                      if variant.option3 == option.values[2] or option.position != 3
-                        if variant.available
-                          if variant.options contains value
-                            assign option_disabled = false
-                          endif
-                        endif
-                      endif
-                    endif
+                  if variant.available and variant.options contains value
+                    assign option_disabled = false
                   endif
                 endfor
               -%}
