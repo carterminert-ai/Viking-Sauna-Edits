@@ -13,18 +13,18 @@
     color: #1a1a18;
   }
   .vsc-contact-intro {
-    font-size: 1rem;
+    font-size: 19px;
     line-height: 1.7;
     color: #444;
     margin-bottom: 0.75rem;
   }
   .vsc-contact-links {
-    font-size: 1rem;
+    font-size: 19px;
     color: #444;
     margin-bottom: 2.5rem;
   }
   .vsc-contact-links a {
-    color: #c9a45a;
+    color: #79591f;
     font-weight: 600;
     text-decoration: none;
   }
@@ -36,7 +36,7 @@
   }
   @media (max-width: 600px) {
     .vsc-form-row { grid-template-columns: 1fr; }
-    .vsc-contact-wrap h1 { font-size: 2rem; }
+    .vsc-contact-wrap h1 { font-size: 30px; }
   }
   .vsc-field {
     display: flex;
@@ -45,7 +45,7 @@
     margin-bottom: 16px;
   }
   .vsc-field label {
-    font-size: 0.875rem;
+    font-size: 17px;
     font-weight: 600;
     color: #1a1a18;
   }
@@ -55,7 +55,7 @@
     padding: 10px 14px;
     border: 1px solid #d0d0d0;
     border-radius: 4px;
-    font-size: 1rem;
+    font-size: 18px;
     font-family: var(--font-body-family);
     color: #1a1a18;
     background: #fff;
@@ -90,13 +90,13 @@
     cursor: pointer;
   }
   .vsc-sms-consent label {
-    font-size: 0.8rem;
+    font-size: 16px;
     color: #1a1a18;
     line-height: 1.5;
     cursor: pointer;
   }
   .vsc-sms-consent label a {
-    color: #c9a45a;
+    color: #79591f;
     text-decoration: none;
     font-weight: 600;
   }
@@ -105,7 +105,7 @@
     background: #1a1a18;
     color: #fff;
     font-family: var(--font-heading-family);
-    font-size: 1rem;
+    font-size: 18px;
     font-weight: 700;
     letter-spacing: 0.05em;
     padding: 14px 36px;
@@ -125,13 +125,14 @@
     padding: 16px 20px;
     color: #2d5a2d;
     margin-bottom: 24px;
-    font-size: 0.95rem;
+    font-size: 18px;
   }
   .vsc-divider {
     border: none;
     border-top: 1px solid #ebebeb;
     margin: 32px 0;
   }
+  {% if page.handle == "contact" %}a[href="/pages/contact"][style*="position:fixed"] { display:none !important; }{% endif %}
 </style>
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
