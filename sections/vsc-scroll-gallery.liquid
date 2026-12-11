@@ -51,7 +51,7 @@ html:has(.vsc-view[open]){overflow:hidden}
 {% render 'vsc-scroll-photos', batch: batch, offset_index: 540 %}</template>
 <template>{% assign batch = 'IMG_1016.jpg|IMG_1359.jpg|IMG_6583_854e91a3-b264-4112-b986-5ab57bac6e9f.jpg|IMG_7066.jpg|IMG_7946.jpg|IMG_8062.jpg|IMG_8562.jpg|IMG_8910.jpg|IMG_9907.jpg|IMG_0328.jpg|IMG_0877.jpg|IMG_1017.jpg|IMG_1360.jpg|IMG_6590_fdf5b543-0afb-4585-8927-d7ed7e895e5d.jpg|IMG_7068.jpg|IMG_7947.jpg|IMG_8065.jpg|IMG_8563.jpg|IMG_8911.jpg|IMG_9908.jpg' | split: '|' %}
 {% render 'vsc-scroll-photos', batch: batch, offset_index: 576 %}</template>
-<div class="vsc-end" style="height:1px"></div>
+<div class="vsc-end" aria-hidden="true" style="display:block;height:1px;overflow:hidden">&#8203;</div>
 <dialog class="vsc-view" aria-label="Photo viewer">
 <img width="2048" height="2048" alt="">
 <button type="button" data-close aria-label="Close photo">×</button>
