@@ -2,6 +2,7 @@
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
 {{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
 
+{% if request.page_type == "index" and section.id contains "hero_slideshow" %}<style>#Slider-{{ section.id }} .banner__buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:100%;width:100%}#Slider-{{ section.id }} .banner__buttons .button{padding:12px 20px;margin:0;min-height:46px}#Slider-{{ section.id }} .vsc-price-link{background:#fff;color:#16392f;border:1px solid #16392f}#Slider-{{ section.id }} .vsc-price-link:hover{text-decoration:underline}</style>{% endif %}
 {%- if section.settings.slide_height == 'adapt_image' and section.blocks.first.settings.image != blank -%}
   {%- style -%}
     @media screen and (max-width: 749px) {
@@ -182,6 +183,7 @@
                 >
                   {{- block.settings.button_label | escape -}}
                 </a>
+                {% if request.page_type == "index" and section.id contains "hero_slideshow" %}<a class="button vsc-price-link" href="/pages/contact#installed-price">Get My Installed Price</a>{% endif %}
               </div>
             {%- endif -%}
           </div>
