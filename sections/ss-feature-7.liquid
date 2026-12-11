@@ -402,14 +402,10 @@
         <div class="feature-item feature-item-{{ block.id }}">
           {% if link_url != blank %}
             <a href="{{ link_url }}" target="_blank" rel="noopener noreferrer nofollow" class="feature-link">
-          {% endif %}
+          {% endif %}{% if block.settings.image != blank %}
               <div class="feature-image-{{ section.id }}" style="background-color: {{ block.settings.image_block_bg }};">
-                {% if block.settings.image != blank %}
-                  <img src="{{ block.settings.image | img_url: '300x' }}" alt="{{ block.settings.heading | strip_html }}">
-                {% else %}
-                  {% render 'icon-', append: block.settings.icon %}
-                {% endif %}
-              </div>
+                <img src="{{ block.settings.image | img_url: "300x" }}" alt="{{ block.settings.heading | strip_html | escape }}">
+              </div>{% endif %}
               <div class="feature-title-{{ section.id }}">{{ block.settings.heading }}</div>
               <div class="feature-text-{{ section.id }}">{{ block.settings.text }}</div>
           {% if link_url != blank %}
@@ -428,13 +424,9 @@
             {% if link_url != blank %}
               <a href="{{ link_url }}" target="_blank" rel="noopener noreferrer nofollow" class="feature-link">
             {% endif %}
-                <div class="feature-image-{{ section.id }}" style="background-color: {{ block.settings.image_block_bg }};">
-                  {% if block.settings.image != blank %}
+{% if block.settings.image != blank %}                <div class="feature-image-{{ section.id }}" style="background-color: {{ block.settings.image_block_bg }};">
                     <img src="{{ block.settings.image | img_url: '300x' }}" alt="{{ block.settings.heading | strip_html }}">
-                  {% else %}
-                    {% render 'icon-', append: block.settings.icon %}
-                  {% endif %}
-                </div>
+                </div>{% endif %}
                 <div class="feature-title-{{ section.id }}">{{ block.settings.heading }}</div>
                 <div class="feature-text-{{ section.id }}">{{ block.settings.text }}</div>
             {% if link_url != blank %}

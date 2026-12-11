@@ -1,0 +1,4 @@
+{% assign label = photo.alt | default: name | escape %}
+<article style="order:{{ position }}" data-model="{{ name }}"><button type="button" aria-label="Enlarge {{ name }} photo" data-full="{{ photo | image_url: width: 1800 }}">
+{{ photo | image_url: width: 1000 | image_tag: widths: '390,600,800,1000', sizes: '(max-width:600px) 95vw, (max-width:950px) 46vw, 25vw', loading: 'lazy', alt: label }}
+</button><div><strong>{{ name }}</strong><a href="{{ target }}">{% if name == 'Custom' %}Request a quote{% else %}Shop This Sauna{% endif %}</a></div></article>

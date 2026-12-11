@@ -1,0 +1,152 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "vikinggallery": {
+      "type": "viking-gallery",
+      "blocks": {
+        "item0": {
+          "type": "photo",
+          "settings": {
+            "model": "Ragnar",
+            "photo": "shopify://shop_images/IMG_6561_801aeed8-0e0d-47f4-a841-1747ac2399e9.jpg"
+          }
+        },
+        "item1": {
+          "type": "photo",
+          "settings": {
+            "model": "Ragnar",
+            "photo": "shopify://shop_images/IMG_6574.jpg"
+          }
+        },
+        "item2": {
+          "type": "photo",
+          "settings": {
+            "model": "Bjorn",
+            "photo": "shopify://shop_images/IMG_6064_814c4cba-6a2d-4576-8b4c-2c216f89eb67.jpg"
+          }
+        },
+        "item3": {
+          "type": "photo",
+          "settings": {
+            "model": "Ragnar",
+            "photo": "shopify://shop_images/IMG_6598_36a22629-0280-4517-8379-3e269194dcfc.jpg"
+          }
+        },
+        "item4": {
+          "type": "photo",
+          "settings": {
+            "model": "Leif",
+            "photo": "shopify://shop_images/IMG_8144.jpg"
+          }
+        },
+        "item5": {
+          "type": "photo",
+          "settings": {
+            "model": "Leif",
+            "photo": "shopify://shop_images/IMG_7519.jpg"
+          }
+        },
+        "item6": {
+          "type": "photo",
+          "settings": {
+            "model": "Bjorn",
+            "photo": "shopify://shop_images/IMG_6051_04579224-db3d-4ece-9238-75bd2fd1082f.jpg"
+          }
+        },
+        "item7": {
+          "type": "photo",
+          "settings": {
+            "model": "Erik",
+            "photo": "shopify://shop_images/IMG_9148.jpg"
+          }
+        },
+        "item8": {
+          "type": "photo",
+          "settings": {
+            "model": "Ragnar",
+            "photo": "shopify://shop_images/IMG_6589_0cd34005-3dac-48e3-addd-8ef123a62699.jpg"
+          }
+        },
+        "item9": {
+          "type": "photo",
+          "settings": {
+            "model": "Erik",
+            "photo": "shopify://shop_images/IMG_6731_8913ca23-e8e0-4732-967d-5143e6bee2d8.jpg"
+          }
+        },
+        "item10": {
+          "type": "photo",
+          "settings": {
+            "model": "Erik",
+            "photo": "shopify://shop_images/IMG_6736.jpg"
+          }
+        },
+        "item11": {
+          "type": "photo",
+          "settings": {
+            "model": "Leif",
+            "photo": "shopify://shop_images/IMG_8922.jpg"
+          }
+        },
+        "item12": {
+          "type": "photo",
+          "settings": {
+            "model": "Leif",
+            "photo": "shopify://shop_images/IMG_8137.jpg"
+          }
+        },
+        "item13": {
+          "type": "photo",
+          "settings": {
+            "model": "Leif",
+            "photo": "shopify://shop_images/IMG_8919.jpg"
+          }
+        },
+        "item14": {
+          "type": "photo",
+          "settings": {
+            "model": "Bjorn",
+            "photo": "shopify://shop_images/IMG_1348.heic"
+          }
+        },
+        "item15": {
+          "type": "photo",
+          "settings": {
+            "model": "Erik",
+            "photo": "shopify://shop_images/IMG_9216.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "item5",
+        "item7",
+        "item1",
+        "item14",
+        "item12",
+        "item9",
+        "item8",
+        "item6",
+        "item4",
+        "item10",
+        "item0",
+        "item2",
+        "item11",
+        "item15",
+        "item3",
+        "item13"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "vikinggallery"
+  ]
+}

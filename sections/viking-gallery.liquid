@@ -1,0 +1,39 @@
+<section id="vg-{{ section.id }}" class="vg page-width">
+<h1>Viking Sauna Gallery</h1>
+<p>Explore our cedar saunas inside and out. Select a photo for a closer look.</p>
+{% assign names = 'Leif,Erik,Ragnar,Bjorn,Custom' | split: ',' %}
+{% assign handles = 'leif-2-person-sauna,erik-4-person-sauna,ragnar-4-person-sauna,the-erik-6-8-person-outdoor-sauna-pod' | split: ',' %}
+<nav aria-label="Filter photos by sauna model"><button type="button" aria-pressed="true">All</button>
+{% for name in names %}{% assign matches = section.blocks | where: 'type', 'photo' %}{% if name == 'Custom' %}{% assign has_custom = false %}{% for b in matches %}{% if b.settings.model == name and b.settings.photo != blank %}{% assign has_custom = true %}{% endif %}{% endfor %}{% unless has_custom %}{% continue %}{% endunless %}{% endif %}
+<button type="button" aria-pressed="false">{{ name }}</button>{% endfor %}</nav>
+<div class="vg-grid">
+{% for name in names %}
+{% assign p = all_products[handles[forloop.index0]] %}
+{% assign target = p.url | default: '/pages/contact' %}
+{% assign count = 0 %}
+{% for b in section.blocks %}{% if b.settings.model == name and b.settings.photo != blank %}
+{% assign count = count | plus: 1 %}
+{% render 'vg-tile', photo: b.settings.photo, name: name, target: target, position: forloop.index %}
+{% endif %}{% endfor %}
+{% if count == 0 and name != 'Custom' %}
+{% for media in p.media %}{% if media.media_type == 'image' %}
+{% render 'vg-tile', photo: media.preview_image, name: name, target: target, position: forloop.index %}
+{% assign count = count | plus: 1 %}{% if count == 4 %}{% break %}{% endif %}{% endif %}{% endfor %}
+{% endif %}{% endfor %}
+</div>
+<dialog aria-label="Enlarged sauna photo"><button type="button" aria-label="Close photo">×</button><img alt="" width="1600" height="1200"><a></a></dialog>
+</section>
+<style>
+.vg{padding-block:4rem;text-align:center}.vg h1{margin:0}.vg nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:26px auto}.vg button{cursor:pointer;font:inherit;color:#213b30;background:white;border:1px solid #94a298;border-radius:25px;padding:8px 20px;min-height:44px}.vg button[aria-pressed=true],.vg nav button:hover{background:#203c30;color:white}.vg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.vg article{background:#f9f5ed;text-align:left}.vg article[hidden]{display:none}.vg article button{display:block;width:100%;padding:0;border:none;border-radius:0;overflow:hidden}.vg article img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover}.vg article div{display:flex;align-items:center;justify-content:space-between;padding:14px;flex-wrap:wrap;gap:6px}.vg strong{font-size:22px}.vg a{font-size:16px;color:#214434;text-underline-offset:4px}.vg dialog{border:none;padding:12px;max-width:94vw}.vg dialog::backdrop{background:#101912dc}.vg dialog img{display:block;max-width:88vw;max-height:75vh;width:auto;height:auto;margin:0 auto 10px}.vg dialog button{position:absolute;right:16px;top:16px;font-size:26px;padding:0;width:44px}@media(max-width:1100px){.vg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}@media(max-width:600px){.vg-grid{grid-template-columns:1fr}.vg nav button{padding:6px 14px}}
+</style>
+<script>
+(()=>{const root=document.getElementById('vg-{{ section.id }}'), d=root.querySelector('dialog');
+root.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{
+root.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+root.querySelectorAll('article').forEach(a=>a.hidden=btn.textContent!=='All'&&a.dataset.model!==btn.textContent)});
+root.querySelectorAll('article button').forEach(b=>b.onclick=()=>{const img=d.querySelector('img'),link=d.querySelector('a'),a=b.closest('article');img.src=b.dataset.full;img.alt=b.querySelector('img').alt;link.href=a.querySelector('a').href;link.textContent=a.dataset.model==='Custom'?'Request a custom quote':'Shop the '+a.dataset.model;d.showModal()});
+d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}})();
+</script>
+{% schema %}
+{"name":"Viking gallery","settings":[],"blocks":[{"name":"Photo","type":"photo","settings":[{"type":"image_picker","id":"photo","label":"Photo"},{"type":"select","id":"model","label":"Model","default":"Leif","options":[{"value":"Leif","label":"Leif"},{"value":"Erik","label":"Erik"},{"value":"Ragnar","label":"Ragnar"},{"value":"Bjorn","label":"Bjorn"},{"value":"Custom","label":"Custom"}]}]}]}
+{% endschema %}
