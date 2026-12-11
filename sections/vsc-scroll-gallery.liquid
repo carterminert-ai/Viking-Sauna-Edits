@@ -1,0 +1,81 @@
+<style>
+.vsc-wall{max-width:1680px;margin:auto;padding:0 clamp(10px,3vw,52px) 48px}
+.vsc-wall h1{text-align:center;margin:clamp(24px,4vw,56px) auto 28px}
+.vsc-pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,16px)}
+.vsc-pics a{display:block;aspect-ratio:1;overflow:hidden;background:#f5f1e9;cursor:zoom-in}
+.vsc-pics img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:1000px){.vsc-pics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.vsc-pics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vsc-view{padding:0;border:0;background:transparent;max-width:100vw;max-height:100dvh;overflow:hidden}
+.vsc-view::backdrop{background:rgba(10,16,13,.95)}
+.vsc-view img{display:block;width:auto;height:auto;max-width:98vw;max-height:94dvh;object-fit:contain}
+.vsc-view button{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;background:#fff;color:#183229;border:0;border-radius:50%;cursor:pointer;font:30px/1 sans-serif}
+.vsc-view [data-prev]{left:12px}.vsc-view [data-next]{right:12px}.vsc-view [data-close]{right:12px;top:40px}
+html:has(.vsc-view[open]){overflow:hidden}
+</style>
+<section class="vsc-wall" id="wall-{{ section.id }}">
+<h1>Viking Sauna Gallery</h1>
+<div class="vsc-pics">
+{% assign batch = 'IMG_6574.jpg|IMG_7519.jpg|IMG_6731_1710b9bd-8443-46b3-b04e-59c3e7b2f352.jpg|IMG_1348_63b4f5e7-a2d5-4e91-8bfb-9c95ba89b2ea.jpg|IMG_6051_44b65334-bef5-4bf2-a56c-b61bc234adef.jpg|IMG_9216.jpg|IMG_6561_d50883e2-3884-4777-8e1b-60b6a6b700cb.jpg|IMG_8137.jpg|IMG_6736.jpg|IMG_6589_dff1d79e-19cc-4ba0-bec2-67368ce3c2a0.jpg|IMG_6064_bf016200-e649-41bf-af6d-c4e007b79d7f.jpg|IMG_9148.jpg|IMG_0001.jpg|IMG_0329.jpg|IMG_0878.jpg|IMG_1018.jpg|IMG_1361.jpg|IMG_6591_51f89854-cc57-4897-89f5-674b717505c0.jpg|IMG_7069.jpg|IMG_7948.jpg|IMG_8066.jpg|IMG_8564.jpg|IMG_8912.jpg|IMG_9909.jpg|IMG_0002.jpg|IMG_0330.jpg|IMG_0879.jpg|IMG_1019.jpg|IMG_1362.jpg|IMG_6595_ae196b78-3e72-4c10-a450-3e2cca317f9c.jpg|IMG_7071.jpg|IMG_7983.jpg|IMG_8067.jpg|IMG_8565.jpg|IMG_8913.jpg|IMG_9910.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 0 %}
+</div>
+<template>{% assign batch = 'IMG_0003.jpg|IMG_0331.jpg|IMG_0880.jpg|IMG_1020.jpg|IMG_1363.jpg|IMG_6596_2048b58c-9ddb-40c1-b342-8eb4bcee4d36.jpg|IMG_7073.jpg|IMG_7985.jpg|IMG_8068.jpg|IMG_8566.jpg|IMG_8914.jpg|IMG_9911.jpg|IMG_0004.jpg|IMG_0361.jpg|IMG_0881.jpg|IMG_1021.jpg|IMG_1364.jpg|IMG_6597_36e2f530-bd3a-4ee1-940c-f8a8ec5b8228.jpg|IMG_7074.jpg|IMG_7986.jpg|IMG_8069.jpg|IMG_8567.jpg|IMG_8915.jpg|IMG_9912.jpg|IMG_0005.jpg|IMG_0364.jpg|IMG_0882.jpg|IMG_1022.jpg|IMG_1365.jpg|IMG_6598_35472393-8b1b-44bd-ac1d-c3cd57d9b49e.jpg|IMG_7076.jpg|IMG_7987.jpg|IMG_8070.jpg|IMG_8644.jpg|IMG_8916.jpg|IMG_9913.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 36 %}</template>
+<template>{% assign batch = 'IMG_0006.jpg|IMG_0366.jpg|IMG_0883.jpg|IMG_1023.jpg|IMG_1366.jpg|IMG_6599_20855e38-a732-475f-bc45-8836d83c810d.jpg|IMG_7079.jpg|IMG_7988.jpg|IMG_8071.jpg|IMG_8645.jpg|IMG_8917.jpg|IMG_9914.jpg|IMG_0007.jpg|IMG_0367.jpg|IMG_0884.jpg|IMG_1024.jpg|IMG_1367.jpg|IMG_6600_6db6b390-c450-4f7c-b2f6-444bc5f43767.jpg|IMG_7080.jpg|IMG_7989.jpg|IMG_8138.jpg|IMG_8675.jpg|IMG_8918.jpg|IMG_9915.jpg|IMG_0008.jpg|IMG_0369.jpg|IMG_0885.jpg|IMG_1025.jpg|IMG_1368.jpg|IMG_6727_b5c4a0f4-dc8c-40be-8e07-4a7abded5227.jpg|IMG_7081.jpg|IMG_7990.jpg|IMG_8139.jpg|IMG_8676.jpg|IMG_8919.jpg|IMG_9916.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 72 %}</template>
+<template>{% assign batch = 'IMG_0009.jpg|IMG_0370.jpg|IMG_0886.jpg|IMG_1026.jpg|IMG_3862.jpg|IMG_6732.jpg|IMG_7082.jpg|IMG_7991.jpg|IMG_8140.jpg|IMG_8677.jpg|IMG_8920.jpg|IMG_9917.jpg|IMG_0010.jpg|IMG_0371.jpg|IMG_0888.jpg|IMG_1027.jpg|IMG_3865.jpg|IMG_6733_8bc7d0d3-0021-4416-9376-5fef23b94153.jpg|IMG_7083.jpg|IMG_7992.heic|IMG_8141.jpg|IMG_8692.jpg|IMG_8921.jpg|IMG_9918.jpg|IMG_0011.jpg|IMG_0372.jpg|IMG_0912.jpg|IMG_1028.jpg|IMG_3911.jpg|IMG_6735.jpg|IMG_7084.jpg|IMG_7993.jpg|IMG_8142.jpg|IMG_8715.jpg|IMG_8922.jpg|IMG_9919.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 108 %}</template>
+<template>{% assign batch = 'IMG_0012.jpg|IMG_0378.jpg|IMG_0914.jpg|IMG_1029.jpg|IMG_3912.jpg|IMG_6737.jpg|IMG_7085.jpg|IMG_7994.jpg|IMG_8143.jpg|IMG_8747.jpg|IMG_9146.jpg|IMG_9920.jpg|IMG_0013.jpg|IMG_0379.jpg|IMG_0915.jpg|IMG_1030.jpg|IMG_3921.jpg|IMG_6789_f185aac8-0be9-460b-bd61-5edaedd076e4.jpg|IMG_7086.jpg|IMG_7995.jpg|IMG_8144.jpg|IMG_8748.jpg|IMG_9147.jpg|IMG_9921.jpg|IMG_0014.jpg|IMG_0380.jpg|IMG_0916.jpg|IMG_1031.jpg|IMG_3922.jpg|IMG_6790_df5215a7-0a1c-4f1a-acb2-869ede0326c9.jpg|IMG_7087.jpg|IMG_7996.jpg|IMG_8145.jpg|IMG_8749.jpg|IMG_9149.jpg|IMG_9922.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 144 %}</template>
+<template>{% assign batch = 'IMG_0015.jpg|IMG_0381.jpg|IMG_0917.jpg|IMG_1032.jpg|IMG_3923.jpg|IMG_6791_b9c39951-0c51-4fc9-a817-14078a05eef8.jpg|IMG_7088.jpg|IMG_7997.jpg|IMG_8147.jpg|IMG_8750.jpg|IMG_9227.jpg|IMG_9923.jpg|IMG_0016.jpg|IMG_0382.jpg|IMG_0918.jpg|IMG_1033.jpg|IMG_3957.jpg|IMG_6792_fdaf6aed-edb2-45d7-adb7-915633acfa2a.jpg|IMG_7089.jpg|IMG_7998.jpg|IMG_8148.jpg|IMG_8751.jpg|IMG_9228.jpg|IMG_9924.jpg|IMG_0017.jpg|IMG_0383.jpg|IMG_0948.jpg|IMG_1034.jpg|IMG_3958.jpg|IMG_6793_8442c921-e663-493a-940e-550dc14dfba2.jpg|IMG_7091.jpg|IMG_7999.jpg|IMG_8149.jpg|IMG_8752.jpg|IMG_9229.jpg|IMG_9925.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 180 %}</template>
+<template>{% assign batch = 'IMG_0018.jpg|IMG_0384.jpg|IMG_0949.jpg|IMG_1035.jpg|IMG_3959.jpg|IMG_6796_92eda6c9-e25f-4292-a36d-a29ea869f80c.jpg|IMG_7092.jpg|IMG_8001.jpg|IMG_8150.jpg|IMG_8753.jpg|IMG_9230.jpg|IMG_9926.jpg|IMG_0019.jpg|IMG_0385.jpg|IMG_0950.jpg|IMG_1036.jpg|IMG_3960.jpg|IMG_6797_8c4833c8-2f56-464e-b0ce-9e9a8e06b412.jpg|IMG_7094.jpg|IMG_8002.jpg|IMG_8151.jpg|IMG_8754.jpg|IMG_9231.jpg|IMG_9927.jpg|IMG_0020.jpg|IMG_0386.jpg|IMG_0952.jpg|IMG_1037.jpg|IMG_3961.jpg|IMG_6798_3bb865f2-2cfe-4660-8b37-9144d60944ca.jpg|IMG_7096.jpg|IMG_8004.jpg|IMG_8152.jpg|IMG_8755.jpg|IMG_9232.jpg|IMG_9928.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 216 %}</template>
+<template>{% assign batch = 'IMG_0091.jpg|IMG_0387.jpg|IMG_0953.jpg|IMG_1038.jpg|IMG_3962.jpg|IMG_6798_ed97ccc4-b242-4293-865a-c78d2abd4057.jpg|IMG_7378.jpg|IMG_8005.jpg|IMG_8153.jpg|IMG_8756.jpg|IMG_9323.jpg|IMG_9929.jpg|IMG_0092.jpg|IMG_0388.jpg|IMG_0954.jpg|IMG_1039.jpg|IMG_3963.jpg|IMG_6799_67df9488-835e-4c78-8d2b-588d7a5feacb.jpg|IMG_7380.jpg|IMG_8006.jpg|IMG_8154.jpg|IMG_8757.jpg|IMG_9324.jpg|IMG_9930.jpg|IMG_0093.jpg|IMG_0389.jpg|IMG_0955.jpg|IMG_1040.jpg|IMG_3982.jpg|IMG_6800_1fe48814-9c07-47fb-a21e-a4c5f477a544.jpg|IMG_7381.jpg|IMG_8007.jpg|IMG_8155.jpg|IMG_8758.jpg|IMG_9325.jpg|IMG_9931.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 252 %}</template>
+<template>{% assign batch = 'IMG_0303.jpg|IMG_0390.jpg|IMG_0956.jpg|IMG_1331.jpg|IMG_3983.jpg|IMG_6802_9ac606f4-527a-4a5f-8888-012b94c4bdf6.jpg|IMG_7515.jpg|IMG_8008.jpg|IMG_8156.jpg|IMG_8759.jpg|IMG_9339.jpg|IMG_9932.jpg|IMG_0304.jpg|IMG_0391.jpg|IMG_0957.jpg|IMG_1332.jpg|IMG_3985.jpg|IMG_6802_d2bc5c57-d14e-4f7a-aabd-5ed0f287df49.jpg|IMG_7516.jpg|IMG_8009.jpg|IMG_8157.jpg|IMG_8760.jpg|IMG_9340.jpg|IMG_9933.jpg|IMG_0305.jpg|IMG_0423.jpg|IMG_0958.jpg|IMG_1333.jpg|IMG_3986.jpg|IMG_6803_9619e9df-b645-4453-8966-9dbe6ed70752.jpg|IMG_7521.jpg|IMG_8010.jpg|IMG_8158.jpg|IMG_8761.jpg|IMG_9341.jpg|IMG_9934.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 288 %}</template>
+<template>{% assign batch = 'IMG_0306.jpg|IMG_0424.jpg|IMG_0959.jpg|IMG_1334.jpg|IMG_4015.jpg|IMG_6803_c97ba252-5f4c-48dc-8983-4e9c48a69f3f.jpg|IMG_7527.jpg|IMG_8011.jpg|IMG_8159.jpg|IMG_8762.jpg|IMG_9342.jpg|IMG_9935.jpg|IMG_0307.jpg|IMG_0425.jpg|IMG_0960.jpg|IMG_1340.jpg|IMG_4016.jpg|IMG_6806_bf941909-bea2-46da-98d4-751c7c279fde.jpg|IMG_7529.jpg|IMG_8012.jpg|IMG_8160.jpg|IMG_8763.jpg|IMG_9589.heic|IMG_9936.jpg|IMG_0308.jpg|IMG_0600.jpg|IMG_0961.jpg|IMG_1341.jpg|IMG_4076.jpg|IMG_6806_c34c91f3-4370-4fc3-8c9f-403904df1c8e.jpg|IMG_7926.jpg|IMG_8013.jpg|IMG_8161.jpg|IMG_8764.jpg|IMG_9590.heic|IMG_9937.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 324 %}</template>
+<template>{% assign batch = 'IMG_0309.jpg|IMG_0603.jpg|IMG_0962.jpg|IMG_1342.jpg|IMG_4077.jpg|IMG_6807_fa8f1ca4-7ede-4912-b477-c813d6bb7c8f.jpg|IMG_7927.jpg|IMG_8014.jpg|IMG_8162.jpg|IMG_8765.jpg|IMG_9707.jpg|IMG_9938.jpg|IMG_0310.jpg|IMG_0667.jpg|IMG_0963.jpg|IMG_1343.jpg|IMG_4110.jpg|IMG_6808_ea0c2640-8083-454f-bb6f-452d18ef759a.jpg|IMG_7928.jpg|IMG_8015.jpg|IMG_8163.jpg|IMG_8766.jpg|IMG_9708.jpg|IMG_9939.jpg|IMG_0311.jpg|IMG_0668.jpg|IMG_0964.jpg|IMG_1344.jpg|IMG_4145.jpg|IMG_6843_48daa9c6-a6e1-424a-b587-6aa740d3c849.jpg|IMG_7929.jpg|IMG_8016.jpg|IMG_8311.jpg|IMG_8767.jpg|IMG_9709.jpg|IMG_9940.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 360 %}</template>
+<template>{% assign batch = 'IMG_0312.jpg|IMG_0669.jpg|IMG_0965.jpg|IMG_1345.jpg|IMG_4254.jpg|IMG_6936.jpg|IMG_7930.jpg|IMG_8017.jpg|IMG_8312.jpg|IMG_8768.jpg|IMG_9710.jpg|IMG_9941.jpg|IMG_0313.jpg|IMG_0670.jpg|IMG_0966.jpg|IMG_1346.jpg|IMG_4255.jpg|IMG_6937.jpg|IMG_7931.jpg|IMG_8018.jpg|IMG_8313.jpg|IMG_8769.jpg|IMG_9711.jpg|IMG_9942.jpg|IMG_0314.jpg|IMG_0671.jpg|IMG_0967.jpg|IMG_1347.jpg|IMG_4309.jpg|IMG_6995.jpg|IMG_7932.jpg|IMG_8019.jpg|IMG_8314.jpg|IMG_8770.jpg|IMG_9712.jpg|IMG_9943.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 396 %}</template>
+<template>{% assign batch = 'IMG_0315.jpg|IMG_0672.jpg|IMG_0968.jpg|IMG_1348.heic|IMG_4310_407d8036-eb41-439b-920d-e5d0040df4c5.jpg|IMG_7043.jpg|IMG_7933.jpg|IMG_8020.jpg|IMG_8315.jpg|IMG_8771.jpg|IMG_9713.jpg|IMG_9944.jpg|IMG_0316.jpg|IMG_0673.jpg|IMG_0969.jpg|IMG_1349.heic|IMG_6044_9d441ab2-f5a7-4116-aa9b-73210bbdbefa.jpg|IMG_7045.jpg|IMG_7934.jpg|IMG_8021.jpg|IMG_8316.jpg|IMG_8772.jpg|IMG_9714.jpg|IMG_9945.jpg|IMG_0317.jpg|IMG_0674.jpg|IMG_0970.jpg|IMG_1349_ca4835f9-4930-459f-8af7-12f77bf1d6c5.jpg|IMG_6046_458981ac-b25d-4c15-aa3e-b13bd3572856.jpg|IMG_7047.jpg|IMG_7935.jpg|IMG_8052.jpg|IMG_8358.jpg|IMG_8773.jpg|IMG_9715.jpg|IMG_9946.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 432 %}</template>
+<template>{% assign batch = 'IMG_0318.jpg|IMG_0675.jpg|IMG_0971.jpg|IMG_1350.jpg|IMG_6056_7d9d210d-8985-40d2-922d-2457f0d198e5.jpg|IMG_7048.jpg|IMG_7936.jpg|IMG_8053.jpg|IMG_8368.jpg|IMG_8831.jpg|IMG_9716.jpg|IMG_9947.jpg|IMG_0319.jpg|IMG_0676.jpg|IMG_0972.jpg|IMG_1351.jpg|IMG_6562_f4ee024e-c7bd-45b8-883b-75eb7c8d3c6a.jpg|IMG_7050.jpg|IMG_7938.jpg|IMG_8054.jpg|IMG_8370.jpg|IMG_8832.jpg|IMG_9717.jpg|IMG_9948.jpg|IMG_0320.jpg|IMG_0677.jpg|IMG_0973.jpg|IMG_1352.jpg|IMG_6564_82a1e5b8-f563-4ae0-9309-693f6d5ca238.jpg|IMG_7051.jpg|IMG_7939.jpg|IMG_8055.jpg|IMG_8371.jpg|IMG_8833.jpg|IMG_9717_9ccd174c-1087-4f90-8738-33f9f68fc3ad.jpg|IMG_9949.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 468 %}</template>
+<template>{% assign batch = 'IMG_0321.jpg|IMG_0864.jpg|IMG_0974.jpg|IMG_1353.jpg|IMG_6565_a5234eb9-8b56-4eda-b6ba-a95803fb8673.jpg|IMG_7055.jpg|IMG_7940.jpg|IMG_8056.jpg|IMG_8372.jpg|IMG_8834.jpg|IMG_9718.jpg|IMG_9950.jpg|IMG_0322.jpg|IMG_0871.jpg|IMG_0975.jpg|IMG_1354.jpg|IMG_6567_22f81cee-173a-4cae-93cf-6f631f2aaeab.jpg|IMG_7056.jpg|IMG_7941.jpg|IMG_8057.jpg|IMG_8374.jpg|IMG_8901.jpg|IMG_9719.jpg|IMG_9951.jpg|IMG_0323.jpg|IMG_0872.jpg|IMG_0976.jpg|IMG_1355.jpg|IMG_6568.jpg|IMG_7057.jpg|IMG_7942.jpg|IMG_8058.jpg|IMG_8375.jpg|IMG_8906.jpg|IMG_9719_407dfe6f-b99b-42ac-93bd-87d940d0e3b1.jpg|IMG_9998.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 504 %}</template>
+<template>{% assign batch = 'IMG_0324.jpg|IMG_0873.jpg|IMG_0977.jpg|IMG_1356.jpg|IMG_6573.jpg|IMG_7058.jpg|IMG_7943.jpg|IMG_8059.jpg|IMG_8559.jpg|IMG_8907.jpg|IMG_9720.jpg|IMG_9999.jpg|IMG_0325.jpg|IMG_0874.jpg|IMG_0978.jpg|IMG_1357.jpg|IMG_6580.jpg|IMG_7060.jpg|IMG_7944.jpg|IMG_8060.jpg|IMG_8560.jpg|IMG_8908.jpg|IMG_9721.jpg|IMG_0326.jpg|IMG_0875.jpg|IMG_1015.jpg|IMG_1358.jpg|IMG_6582_93b5197a-9285-4a77-b55a-273999afac83.jpg|IMG_7063.jpg|IMG_7945.jpg|IMG_8061.jpg|IMG_8561.jpg|IMG_8909.jpg|IMG_9906.jpg|IMG_0327.jpg|IMG_0876.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 540 %}</template>
+<template>{% assign batch = 'IMG_1016.jpg|IMG_1359.jpg|IMG_6583_854e91a3-b264-4112-b986-5ab57bac6e9f.jpg|IMG_7066.jpg|IMG_7946.jpg|IMG_8062.jpg|IMG_8562.jpg|IMG_8910.jpg|IMG_9907.jpg|IMG_0328.jpg|IMG_0877.jpg|IMG_1017.jpg|IMG_1360.jpg|IMG_6590_fdf5b543-0afb-4585-8927-d7ed7e895e5d.jpg|IMG_7068.jpg|IMG_7947.jpg|IMG_8065.jpg|IMG_8563.jpg|IMG_8911.jpg|IMG_9908.jpg' | split: '|' %}
+{% render 'vsc-scroll-photos', batch: batch, offset_index: 576 %}</template>
+<div class="vsc-end" style="height:1px"></div>
+<dialog class="vsc-view" aria-label="Photo viewer">
+<img width="2048" height="2048" alt="">
+<button type="button" data-close aria-label="Close photo">×</button>
+<button type="button" data-prev aria-label="Previous photo">‹</button>
+<button type="button" data-next aria-label="Next photo">›</button>
+</dialog>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('wall-{{ section.id }}'),grid=root.querySelector('.vsc-pics'),end=root.querySelector('.vsc-end'),dlg=root.querySelector('dialog'),img=dlg.querySelector('img');
+let idx=0,start,observer;
+function more(){const t=root.querySelector('template');if(!t){observer?.disconnect();return false}grid.append(t.content);t.remove();return true}
+if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting)more()},{rootMargin:'1200px 0px'});observer.observe(end)}else{while(more()){}}
+function show(i){if(i>=grid.children.length)more();idx=Math.min(grid.children.length-1,Math.max(0,i));const a=grid.children[idx];img.src=a.href;img.alt=a.firstElementChild.alt;dlg.querySelector('[data-prev]').hidden=idx===0;dlg.querySelector('[data-next]').hidden=idx===grid.children.length-1&&!root.querySelector('template');if(!dlg.open)dlg.showModal()}
+grid.onclick=e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||!dlg.showModal)return;e.preventDefault();show(Array.from(grid.children).indexOf(a))};
+dlg.querySelector('[data-close]').onclick=()=>dlg.close();
+dlg.querySelector('[data-prev]').onclick=()=>show(idx-1);
+dlg.querySelector('[data-next]').onclick=()=>show(idx+1);
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+dlg.onkeydown=e=>{if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)};
+dlg.ontouchstart=e=>start=e.touches[0].clientX;
+dlg.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>60)show(idx+(dx<0?1:-1))};
+})();
+</script>
+{% schema %}
+{"name":"Sauna photo gallery","settings":[]}
+{% endschema %}

@@ -1,0 +1,14 @@
+{%- for filename in batch -%}
+  {%- assign photo = images[filename] -%}
+  {%- assign number = offset_index | plus: forloop.index -%}
+  {%- assign description = 'Viking Sauna Co. gallery photo ' | append: number -%}
+  {%- assign lazy = 'lazy' -%}
+  {%- if number <= 4 -%}{%- assign lazy = 'eager' -%}{%- endif -%}
+  {%- if photo != blank -%}
+  <a href="{{ photo | image_url: width: 2048 }}" aria-label="Enlarge photo {{ number }}">
+    {{ photo | image_url: width: 1080 | image_tag: widths: '240,360,480,720,900,1080', sizes: '(max-width: 640px) 48vw, (max-width: 1000px) 32vw, 24vw', loading: lazy, alt: description }}
+  </a>
+  {%- else -%}
+  <a href="{{ filename | file_url }}" aria-label="Enlarge photo {{ number }}"><img src="{{ filename | file_img_url: '720x' }}" width="720" height="720" loading="lazy" alt="{{ description }}"></a>
+  {%- endif -%}
+{%- endfor -%}
