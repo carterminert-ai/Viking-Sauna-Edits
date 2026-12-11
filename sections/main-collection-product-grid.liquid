@@ -408,3 +408,34 @@
   ]
 }
 {% endschema %}
+
+{% if collection.handle == 'viking-saunas' %}
+  <style>
+    #product-grid .card__inner.ratio {
+      --ratio-percent: 100% !important;
+      flex: none;
+      width: 100%;
+    }
+    #product-grid .card__media .media img {
+      object-fit: contain;
+      object-position: center;
+    }
+    #product-grid .card > .card__content .card__information {
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+    #product-grid .card > .card__content .card__heading {
+      flex-grow: 1;
+      line-height: 1.4;
+    }
+    #product-grid .card-information { text-align: center; }
+    a[href="/pages/contact"][style*="position:fixed"] { display: none !important; }
+    #product-grid .card__media .media { background: white; }
+    #product-grid .card:has(a[href*="/products/ragnar-4-person-sauna"]) .card__media img:first-child { scale: 1.11; translate: 0 -9%; }
+    #product-grid .card:has(a[href*="/products/the-erik-6-8-person-outdoor-sauna-pod"]) .card__media img:first-child { scale: 1.21; translate: 0 -6%; }
+  </style>
+{% endif %}
+{% if collection.handle == 'viking-saunas' %}
+  <div style="text-align:center;margin:0 auto 36px"><a class="button" href="/pages/contact">Questions? Contact Us</a></div>
+{% endif %}
