@@ -1,0 +1,67 @@
+{%- comment -%}
+  Mirror the Shopify automatic discounts. Times are UTC seconds for midnight in Boise.
+  Render with banner: true to announce the event, or with variant_id for cents off.
+{%- endcomment -%}
+{%- liquid
+  assign now_s = 'now' | date: '%s' | plus: 0
+  assign amount = 0
+  assign tiered = false
+  assign current_year_end = false
+  if cart.currency.iso_code == 'USD'
+    if now_s < 1798786800
+      assign current_year_end = true
+      assign amount = 60000
+      assign deadline = 'Dec. 31'
+    elsif now_s >= 1802415600 and now_s < 1803366000
+      assign amount = 40000
+      assign deadline = 'Feb. 22'
+    elsif now_s >= 1807250400 and now_s < 1808114400
+      assign amount = 30000
+      assign deadline = 'April 18'
+    elsif now_s >= 1810533600 and now_s < 1811829600
+      assign amount = 60000
+      assign deadline = 'May 31'
+    elsif now_s >= 1814421600 and now_s < 1815372000
+      assign amount = 40000
+      assign deadline = 'July 11'
+    elsif now_s >= 1819346400 and now_s < 1820296800
+      assign amount = 60000
+      assign deadline = 'Sept. 6'
+    elsif now_s >= 1824444000 and now_s < 1827558000
+      assign amount = 100000
+      assign deadline = 'Nov. 29'
+      assign tiered = true
+    elsif now_s >= 1828422000 and now_s < 1830322800
+      assign amount = 60000
+      assign deadline = 'Dec. 31'
+    endif
+  endif
+-%}
+{%- if banner -%}
+  {%- if amount > 0 -%}
+    <div style="background:#28291f;color:#fff;padding:10px 16px;text-align:center;font-size:1.5rem;line-height:1.45;">
+      <a href="/collections/viking-saunas" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">
+        <strong>{% if current_year_end %}Save $600 on Leif, Erik and Ragnar saunas{% elsif tiered %}Save $750 on Leif and Ragnar 2, $1,000 on Erik, Ragnar 4, Bjorn and Odin{% else %}Save {{ amount | money_without_trailing_zeros }} on Leif, Erik, Ragnar, Bjorn and Odin{% endif %}</strong> through {{ deadline }}
+      </a>
+      <span> · Applied automatically at checkout · One discount per order</span>
+    </div>
+  {%- endif -%}
+{%- else -%}
+  {%- liquid
+    case variant_id
+      when 48544587153635, 68987797962979
+        if tiered
+          assign amount = 75000
+        endif
+      when 48544586989795, 48544586957027
+        assign amount = amount
+      when 48923655143651, 68972210716899
+        if current_year_end
+          assign amount = 0
+        endif
+      else
+        assign amount = 0
+    endcase
+    echo amount
+  -%}
+{%- endif -%}
