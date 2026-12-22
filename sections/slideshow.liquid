@@ -168,7 +168,7 @@
             {%- endif -%}
             {%- if block.settings.subheading != blank -%}
               <div class="banner__text rte">
-                <p>{{ block.settings.subheading }}</p>
+                <p>{% render 'viking-sale-price', sauna: all_products['leif-2-person-sauna'], placement: 'hero', copy: block.settings.subheading %}</p>
               </div>
             {%- endif -%}
             {%- if block.settings.button_label != blank -%}

@@ -1,0 +1,42 @@
+{%- comment -%}
+  Homepage display only. Shopify applies the year-end offer once per order.
+  Matches the expiration of the storefront announcement in layout/theme.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign offer_now = 'now' | date: '%s' | plus: 0
+  assign eligible = false
+  if request.page_type == 'index' and offer_now < 1798786800 and cart.currency.iso_code == 'USD'
+    case sauna.handle
+      when 'leif-2-person-sauna', 'erik-4-person-sauna', 'ragnar-4-person-sauna'
+        assign eligible = true
+    endcase
+  endif
+-%}
+{%- if placement == 'hero' -%}
+  {%- if eligible -%}
+    {%- assign sale_min = sauna.price_min | minus: 60000 | money_without_trailing_zeros -%}
+    {%- assign sale_text = 'Saunas from ' | append: sale_min | append: ' at checkout.' -%}
+    {{- copy | replace: 'Saunas from $3,950.', sale_text -}}
+  {%- else -%}
+    {{- copy -}}
+  {%- endif -%}
+{%- elsif eligible -%}
+  {%- assign sale_options = sauna.variants | sort: 'price' -%}
+  <span style="display:block;line-height:1.4;letter-spacing:normal;{% if placement == 'card' %}margin-top:6px;font-size:1.65rem;{% else %}font-size:1.3rem;{% endif %}">
+    {%- for option in sale_options -%}
+      <span style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .55em;{% if placement == 'table' %}justify-content:center;{% endif %}">
+        {%- if placement == 'card' and sauna.handle == 'ragnar-4-person-sauna' -%}
+          <span style="font-size:1.3rem;color:#47493c">{{ option.title | split: '(' | last | remove: ')' | downcase }}</span>
+        {%- endif -%}
+        <strong style="color:#94401e;font-weight:700"><span class="visually-hidden">Sale price </span>{{ option.price | minus: 60000 | money_without_trailing_zeros }}</strong>
+        <s style="font-size:.86em;color:#68675e;font-weight:400"><span class="visually-hidden">Regular price </span>{{ option.price | money_without_trailing_zeros }}</s>
+      </span>
+      {%- if placement == 'table' -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if placement == 'card' -%}<span style="display:block;font-size:1.2rem;color:#525347;margin-top:2px">Save $600 at checkout</span>{%- endif -%}
+  </span>
+{%- elsif placement == 'table' -%}
+  {{- sauna.price_min | money_without_trailing_zeros -}}
+{%- else -%}
+  {% render 'price', product: sauna, price_class: '', show_compare_at_price: true %}
+{%- endif -%}
